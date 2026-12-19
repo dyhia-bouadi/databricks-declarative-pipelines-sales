@@ -27,6 +27,15 @@ The pipeline follows the **medallion architecture**:
 - **Automatic dependency management:** DLT finds the correct run order from the table definitions.
 - **Incremental processing:** Streaming tables process only new or changed data.
 
+## Slowly Changing Dimensions (SCD)
+
+Dimension tables (`dim_products`, `dim_customers`) use Auto CDC to handle changes over time.
+
+| Type | What happens | Example |
+|---|---|---|
+| SCD Type 1 | The old value is overwritten. No history is kept | A customer moves from Columbus to Austin, and only Austin is stored |
+| SCD Type 2 | The old row is closed and a new row is added. History is kept | Both rows are stored, with `__START_AT` and `__END_AT` columns showing when each was valid |
+
 ## Business tables
 
 - `business_sales`: total sales by region and category.
