@@ -3,8 +3,9 @@
 An end-to-end data pipeline built on Databricks with Delta Live Tables (Declarative Pipelines). It loads product, customer, and sales data (East and West regions), cleans it, upserts it into dimension and fact tables, and builds business-ready sales tables.
 
 ## Architecture
+<img width="1276" height="642" alt="Screenshot 2026-12-18 194509" src="https://github.com/user-attachments/assets/e6a922fe-9f5a-4f0f-9cd2-2890f42c2e6f" />
 
-![Pipeline graph](images/pipeline_graph.png)
+
 
 The pipeline follows the **medallion architecture**:
 
