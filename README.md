@@ -1,0 +1,32 @@
+# Sales Data Pipeline with Databricks Declarative Pipelines (DLT)
+
+An end-to-end data pipeline built on Databricks with Delta Live Tables (Declarative Pipelines). It loads product, customer, and sales data (East and West regions), cleans it, upserts it into dimension and fact tables, and builds business-ready sales tables.
+
+## Architecture
+
+![Pipeline graph](images/pipeline_graph.png)
+
+The pipeline follows the **medallion architecture**:
+
+| Layer | Tables | What happens |
+|---|---|---|
+| Source (Delta) | `products`, `customers`, `sales_east`, `sales_west` | Raw input data |
+| Bronze (staging) | `products_stg`, `customers_stg`, `sales_stg` | Streaming tables that ingest the raw data. Data quality rules (expectations) are applied here |
+| Enriched views | `products_enr_view`, `customers_enr_view`, `sales_enr_view` | Views that transform and prepare the data |
+| Silver | `products_enr`, `customers_enr`, `sales_enr` | Streaming tables with cleaned and enriched data, updated with upserts |
+| Gold | `dim_products`, `dim_customers`, `fact_sales` | Dimension and fact tables (star schema), updated with upserts |
+| Business layer | `business_sales`, `customer_sales` | Materialized views that join the fact and dimension tables and aggregate the results for reporting |
+
+## Key features
+
+- **Append flow:** `sales_east` and `sales_west` are combined into one table, `sales_stg`.
+- **Data quality (expectations):** Rules check the data in the staging tables, and bad records are handled automatically.
+- **Upsert (Auto CDC):** Tables stay up to date without duplicates (insert new rows and update existing rows).
+- **Star schema:** Gold has dimension tables (`dim_products`, `dim_customers`) and a fact table (`fact_sales`).
+- **Automatic dependency management:** DLT finds the correct run order from the table definitions.
+- **Incremental processing:** Streaming tables process only new or changed data.
+
+## Business tables
+
+- `business_sales`: total sales by region and category.
+- `customer_sales`: total spent, number of orders, and average order value per customer and region.
